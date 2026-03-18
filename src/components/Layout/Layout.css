@@ -1,0 +1,50 @@
+.layout-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Base background behind the glass layout with dark overlay for text readability */
+.layout-background-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--user-bg-image, linear-gradient(135deg, #1e1e2d 0%, #0f1115 100%));
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  /* Dark overlay to ensure contrast */
+  background-color: rgba(0, 0, 0, 0.4);
+  background-blend-mode: overlay;
+}
+
+.layout-app-glass {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  height: 90vh;
+  min-height: 700px;
+  overflow: hidden;
+}
+
+.layout-content-area {
+  flex: 1;
+  padding: 2.5rem;
+  overflow-y: auto;
+  position: relative;
+  /* Smooth scrollbar for glass theme */
+}
+
+.layout-content-area::-webkit-scrollbar {
+  width: 8px;
+}
+.layout-content-area::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}

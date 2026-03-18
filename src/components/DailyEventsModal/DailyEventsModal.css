@@ -1,0 +1,60 @@
+.daily-modal {
+  max-width: 450px;
+}
+
+.daily-modal-body {
+  padding: 1.5rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.daily-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.daily-modal-body::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text-secondary);
+}
+
+.daily-events-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  margin-top: 0;
+}
+
+.card-action {
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.upcoming-card:hover .card-action {
+  opacity: 1;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+  padding: 0.2rem;
+}
+.icon-btn:hover { color: #fff; }
+.delete-icon:hover { color: #ef4444; }

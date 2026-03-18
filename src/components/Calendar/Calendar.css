@@ -1,0 +1,149 @@
+.calendar-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 1rem;
+}
+
+.calendar-month {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all var(--transition-normal);
+}
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.calendar-days-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.8rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.day-name { padding: 0.5rem 0; }
+.text-sunday { color: #fb7185; }
+.text-saturday { color: #60a5fa; }
+
+.calendar-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.4rem;
+}
+
+.calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.calendar-cell {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 0.5rem;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  overflow: hidden;
+}
+
+.calendar-cell:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(1.02);
+}
+
+.calendar-cell.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.calendar-cell.today {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.calendar-cell.today .cell-date {
+  color: #fff;
+  font-weight: 800;
+}
+
+.calendar-cell.selected {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cell-date {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  align-self: flex-end;
+}
+
+/* Event Pills */
+.cell-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.event-pill {
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Base style for yellow text to show up in pill */
+.event-baby { background: rgba(251, 191, 36, 0.8); color: #000; }
+.event-mom { background: rgba(251, 113, 133, 0.8); color: #fff; }
+.event-dad { background: rgba(96, 165, 250, 0.8); color: #fff; }
+.event-family { background: rgba(52, 211, 153, 0.8); color: #000; }
+
+/* In dark mode, opaque backgrounds can be harsh, we can use slightly softer ones */
+.event-baby { background: #fbbf24; color: #111; }
+.event-mom { background: #fb7185; color: #fff; }
+.event-dad { background: #60a5fa; color: #fff; }
+.event-family { background: #34d399; color: #111; }
+
+.event-overflow {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 2px;
+  font-weight: 500;
+}
